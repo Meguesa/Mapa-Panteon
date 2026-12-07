@@ -339,7 +339,9 @@ body.mapa-page .leaflet-control-container { z-index: auto; }
 .portal-map-toolbar .portal-map-logo{width:52px;height:52px;flex:0 0 52px}
 .portal-map-toolbar .portal-map-back.jdjp-portal-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#3a1109;background:#fff;border:1px solid #e3d3c8;border-radius:10px;font-weight:800;white-space:nowrap}
 .portal-map-toolbar .portal-map-back.jdjp-portal-link:hover{background:#fff8e6;border-color:#fdbb2d}
-.portal-map-toolbar .jdjp-portal-short{display:none}
+.portal-map-toolbar .jdjp-portal-link{gap:8px}
+.portal-map-toolbar .jdjp-portal-icon{display:block;width:21px;height:21px;flex:0 0 21px}
+.portal-map-toolbar .jdjp-portal-label{display:inline}
 .portal-map-toolbar .portal-map-back.jdjp-portal-link:focus-visible,.portal-map-toolbar .account-trigger:focus-visible{outline:3px solid #225b8a!important;outline-offset:2px}
 .portal-map-toolbar .account-trigger{flex:none}
 .portal-map-toolbar .portal-map-title span{order:1;color:#0b4e7d;font-weight:700}
@@ -356,8 +358,25 @@ body.mapa-page .leaflet-control-container { z-index: auto; }
   .portal-map-toolbar .portal-map-title strong{font-size:18px;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
   .portal-map-toolbar .portal-map-title span{display:none}
   .portal-map-toolbar .portal-map-actions{gap:6px}
-  .portal-map-toolbar .portal-map-back.jdjp-portal-link{min-height:44px;padding:0 9px;font-size:13px}
-  .portal-map-toolbar .jdjp-portal-full{display:none}
-  .portal-map-toolbar .jdjp-portal-short{display:inline}
+  .portal-map-toolbar .portal-map-back.jdjp-portal-link{display:inline-flex;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;gap:0;justify-content:center}
+  .portal-map-toolbar .jdjp-portal-label{display:none}
+  .portal-map-toolbar .jdjp-portal-icon{width:22px;height:22px;flex-basis:22px}
   .portal-map-toolbar .account-trigger{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex-basis:44px!important}
+}
+
+/* UI: el alto declarado incluye el borde y reserva el espacio de búsqueda. */
+body.mapa-page .portal-map-toolbar{box-sizing:border-box;height:var(--portal-map-toolbar-height)}
+body.mapa-page .portal-map-toolbar .portal-map-toolbar-inner{min-height:calc(var(--portal-map-toolbar-height) - 2px)}
+body.mapa-page .map-controls-header #backBtn:focus-visible{outline:2px solid var(--jp-gold)!important;outline-offset:2px}
+@media(max-width:720px){
+  body.mapa-page .portal-map-toolbar .account-trigger{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important}
+}
+/* En anchuras de 481–720 px, seis controles caben en dos filas. */
+@media(min-width:481px) and (max-width:720px){
+  :root{--portal-map-controls-height:100px}
+  body.mapa-page .map-controls-header .controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  body.mapa-page .map-controls-header #searchInput{grid-column:auto}
+}
+@media(max-width:480px){
+  body.mapa-page .map-controls-header button{padding:0 6px!important;font-size:12px!important}
 }

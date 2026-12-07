@@ -394,7 +394,7 @@ def build_index() -> None:
         source,
         "</head>",
         '  <link rel="stylesheet" href="./account-menu.css" />\n'
-        '  <link rel="stylesheet" href="./portal-integration.css?v=5" />\n'
+        '  <link rel="stylesheet" href="./portal-integration.css?v=20261207-jdjp-ui-v3" />\n'
         "</head>",
         "estilos de integracion",
     )
@@ -418,7 +418,7 @@ def build_index() -> None:
       <div class="portal-map-context">Consulta de propiedades, ocupación e inventario</div>
 
       <div class="portal-map-actions">
-        <a class="portal-map-back jdjp-portal-link" href="/" aria-label="Regresar al portal"><span class="jdjp-portal-full">Regresar al portal</span><span class="jdjp-portal-short" aria-hidden="true">Portal</span></a>
+        <a class="portal-map-back jdjp-portal-link" href="/" aria-label="Regresar al portal" title="Regresar al portal"><svg class="jdjp-portal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9.5 21v-7h5v7"></path></svg><span class="jdjp-portal-label" aria-hidden="true">Portal</span></a>
         <details class="account-menu">
           <summary class="account-trigger" aria-label="Abrir menú de usuario" title="<?= $name ?>">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -451,7 +451,7 @@ def build_index() -> None:
         <input id="searchInput" placeholder="Buscar lote (ej. 001)" aria-label="Buscar lote" />
         <button id="searchBtn" type="button">Buscar</button>
         <button id="toggleLotsBtn" type="button">Mostrar lotes</button>
-        <button id="backBtn" type="button">Volver</button>
+        <button id="backBtn" type="button" aria-label="Regresar al nivel anterior del mapa" title="Regresar al nivel anterior del mapa">← Regresar</button>
       </div>
     </div>
   </header>
