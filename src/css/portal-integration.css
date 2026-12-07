@@ -334,3 +334,30 @@ body.mapa-page .leaflet-control-container { z-index: auto; }
 @media (max-width: 720px) {
   .portal-map-logo { width: 36px; height: 36px; flex-basis: 36px; }
 }
+
+/* JdJP UI v2: encabezado corporativo; sin cambios de lógica operativa. */
+.portal-map-toolbar .portal-map-logo{width:52px;height:52px;flex:0 0 52px}
+.portal-map-toolbar .portal-map-back.jdjp-portal-link{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;flex:none;color:#3a1109;background:#fff;border:1px solid #e3d3c8;border-radius:10px;font-weight:800;white-space:nowrap}
+.portal-map-toolbar .portal-map-back.jdjp-portal-link:hover{background:#fff8e6;border-color:#fdbb2d}
+.portal-map-toolbar .jdjp-portal-short{display:none}
+.portal-map-toolbar .portal-map-back.jdjp-portal-link:focus-visible,.portal-map-toolbar .account-trigger:focus-visible{outline:3px solid #225b8a!important;outline-offset:2px}
+.portal-map-toolbar .account-trigger{flex:none}
+.portal-map-toolbar .portal-map-title span{order:1;color:#0b4e7d;font-weight:700}
+@media(max-width:1000px){
+  .portal-map-toolbar .portal-map-toolbar-inner{grid-template-columns:minmax(0,1fr) auto;gap:12px}
+  .portal-map-toolbar .portal-map-context{display:none}
+  .portal-map-toolbar .portal-map-actions{grid-column:2}
+}
+@media(max-width:720px){
+  .portal-map-toolbar .portal-map-toolbar-inner{width:calc(100% - 24px);min-height:var(--portal-map-toolbar-height);gap:6px}
+  .portal-map-toolbar .portal-map-title-wrap{gap:8px;min-width:0}
+  .portal-map-toolbar .portal-map-logo{width:36px;height:36px;flex:0 0 36px}
+  .portal-map-toolbar .portal-map-title{min-width:0}
+  .portal-map-toolbar .portal-map-title strong{font-size:18px;white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+  .portal-map-toolbar .portal-map-title span{display:none}
+  .portal-map-toolbar .portal-map-actions{gap:6px}
+  .portal-map-toolbar .portal-map-back.jdjp-portal-link{min-height:44px;padding:0 9px;font-size:13px}
+  .portal-map-toolbar .jdjp-portal-full{display:none}
+  .portal-map-toolbar .jdjp-portal-short{display:inline}
+  .portal-map-toolbar .account-trigger{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex-basis:44px!important}
+}

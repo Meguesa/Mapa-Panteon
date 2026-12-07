@@ -418,7 +418,7 @@ def build_index() -> None:
       <div class="portal-map-context">Consulta de propiedades, ocupación e inventario</div>
 
       <div class="portal-map-actions">
-        <a class="portal-map-back" href="/">Regresar al portal</a>
+        <a class="portal-map-back jdjp-portal-link" href="/" aria-label="Regresar al portal"><span class="jdjp-portal-full">Regresar al portal</span><span class="jdjp-portal-short" aria-hidden="true">Portal</span></a>
         <details class="account-menu">
           <summary class="account-trigger" aria-label="Abrir menú de usuario" title="<?= $name ?>">
             <svg viewBox="0 0 24 24" aria-hidden="true">
