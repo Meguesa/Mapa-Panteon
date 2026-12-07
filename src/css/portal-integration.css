@@ -371,12 +371,22 @@ body.mapa-page .map-controls-header #backBtn:focus-visible{outline:2px solid var
 @media(max-width:720px){
   body.mapa-page .portal-map-toolbar .account-trigger{width:44px!important;min-width:44px!important;max-width:44px!important;height:44px!important;min-height:44px!important;max-height:44px!important;flex:0 0 44px!important}
 }
-/* En anchuras de 481–720 px, seis controles caben en dos filas. */
-@media(min-width:481px) and (max-width:720px){
-  :root{--portal-map-controls-height:100px}
-  body.mapa-page .map-controls-header .controls{grid-template-columns:repeat(3,minmax(0,1fr))}
-  body.mapa-page .map-controls-header #searchInput{grid-column:auto}
+/* Siete controles reales: sección, manzana, lote, Buscar, Cómo llegar,
+   Mostrar lotes y Regresar. No alterar el menú móvil instalado al final del build. */
+@media(min-width:1051px){
+  body.mapa-page .map-controls-header .controls{
+    grid-template-columns:minmax(110px,.85fr) minmax(100px,.7fr) minmax(130px,1.3fr) auto auto auto auto!important;
+    width:100%!important;flex:1 1 auto!important;min-width:0!important;
+  }
+  body.mapa-page .map-controls-header button{padding:0 9px!important}
+  body.mapa-page .map-controls-header #routeBtn{min-width:0!important}
 }
-@media(max-width:480px){
-  body.mapa-page .map-controls-header button{padding:0 6px!important;font-size:12px!important}
+@media(min-width:721px) and (max-width:1050px){
+  :root{--portal-map-controls-height:96px}
+  body.mapa-page .map-controls-header .controls{
+    grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:100%!important;flex:1 1 auto!important;min-width:0!important;
+  }
+  body.mapa-page .map-controls-header #searchInput{grid-column:span 2}
+  body.mapa-page .map-controls-header button{padding:0 6px!important;min-width:0!important}
 }

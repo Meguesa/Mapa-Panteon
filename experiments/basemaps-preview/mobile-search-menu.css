@@ -173,3 +173,58 @@
     padding-right: 134px;
   }
 }
+
+/* JdJP: conservar la lupa y Regresar, ambos fuera del menú desplegable.
+   La fila superior deja ancho completo para filtros y acciones debajo. */
+@media(max-width:720px){
+  body.mapa-page.jp-mobile-search-open{
+    --portal-map-controls-height:254px!important;
+    --portal-map-total-header-height:calc(var(--portal-map-toolbar-height) + 254px)!important;
+    padding-top:var(--portal-map-total-header-height)!important;
+  }
+  html body.mapa-page.jp-mobile-search-open .layout{
+    height:calc(100dvh - var(--portal-map-total-header-height))!important;
+    max-height:calc(100dvh - var(--portal-map-total-header-height))!important;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header{
+    height:254px!important;min-height:254px!important;max-height:254px!important;
+    padding:6px 12px!important;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header .map-controls-inner{
+    padding:52px 0 0!important;display:block!important;box-sizing:border-box;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header .controls{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    grid-auto-rows:40px;align-items:stretch;align-content:start;gap:7px!important;
+    width:100%!important;margin:0!important;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header #searchInput{grid-column:1/-1!important}
+  body.mapa-page.jp-mobile-search-open .map-controls-header .controls>*{
+    width:100%!important;min-width:0!important;height:40px!important;max-height:none!important;
+    font-size:13px!important;box-sizing:border-box;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header .controls button{
+    padding:0 5px!important;white-space:normal;line-height:1.15;
+  }
+  body.mapa-page.jp-mobile-search-open #jpMobileSearchToggle,
+  body.mapa-page.jp-mobile-search-open #backBtn.jp-mobile-back-external{
+    top:0;transform:none;
+  }
+  body.mapa-page #backBtn.jp-mobile-back-external{min-width:100px!important;padding:0 9px!important}
+  body.mapa-page.jp-mobile-search-collapsed .map-controls-label,
+  body.mapa-page.jp-mobile-search-open .map-controls-label{
+    display:block!important;position:absolute;left:0;top:14px;max-width:calc(100% - 164px);
+    overflow:hidden;text-overflow:ellipsis;font-size:12px;
+  }
+}
+@media(min-width:481px) and (max-width:720px){
+  body.mapa-page.jp-mobile-search-open{
+    --portal-map-controls-height:160px!important;
+    --portal-map-total-header-height:calc(var(--portal-map-toolbar-height) + 160px)!important;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header{
+    height:160px!important;min-height:160px!important;max-height:160px!important;
+  }
+  body.mapa-page.jp-mobile-search-open .map-controls-header .controls{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  body.mapa-page.jp-mobile-search-open .map-controls-header #searchInput{grid-column:auto!important}
+}

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import shutil
 
 import build_nichos_v2_preview as preview_builder
@@ -223,13 +224,16 @@ def inject_assets_into_index() -> None:
     source = index_path.read_text(encoding="utf-8")
 
     if "nichos-v2-preview.css" not in source:
-        source = replace_once(
+        # La versión de caché del encabezado puede cambiar sin romper Nichos V2.
+        pattern = r'(<link rel="stylesheet" href="\./portal-integration\.css\?v=[A-Za-z0-9._-]+" />)'
+        source, count = re.subn(
+            pattern,
+            r'\1\n  <link rel="stylesheet" href="./nichos-v2-preview.css?v=14" />',
             source,
-            '<link rel="stylesheet" href="./portal-integration.css?v=5" />',
-            '<link rel="stylesheet" href="./portal-integration.css?v=5" />\n'
-            '  <link rel="stylesheet" href="./nichos-v2-preview.css?v=14" />',
-            "CSS Nichos V2",
+            count=1,
         )
+        if count != 1:
+            raise RuntimeError("No se encontro CSS de integracion para Nichos V2")
 
     scripts = []
     if "nichos-v2-preview.js" not in source:
