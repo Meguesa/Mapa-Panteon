@@ -394,7 +394,7 @@ def build_index() -> None:
         source,
         "</head>",
         '  <link rel="stylesheet" href="./account-menu.css" />\n'
-        '  <link rel="stylesheet" href="./portal-integration.css?v=20261207-jdjp-ui-v3" />\n'
+        '  <link rel="stylesheet" href="./portal-integration.css?v=20261207-jdjp-ui-v4" />\n'
         "</head>",
         "estilos de integracion",
     )
