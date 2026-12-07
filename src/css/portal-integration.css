@@ -61,7 +61,7 @@ body.mapa-page {
   gap: 14px;
 }
 
-.portal-map-logo { display: none; }
+.portal-map-logo { display: block; width: 52px; height: 52px; flex: 0 0 52px; object-fit: contain; }
 
 .portal-map-title {
   min-width: 0;
@@ -328,4 +328,9 @@ body.mapa-page .leaflet-control-container { z-index: auto; }
   .portal-map-title span { display: none; }
   .portal-map-back { padding: 0 9px; }
   body.mapa-page .map-controls-header .controls { grid-template-columns: 1fr 1fr; }
+}
+
+.portal-map-back:focus-visible { outline: 3px solid #225b8a; outline-offset: 2px; }
+@media (max-width: 720px) {
+  .portal-map-logo { width: 36px; height: 36px; flex-basis: 36px; }
 }
